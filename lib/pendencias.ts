@@ -98,7 +98,7 @@ export const MONTHS_DATA: MonthData[] = [
 
   buildMonth('Novembro', 10, { MARCELO: 100, NATHAN: 60 }),
 
-  buildMonth('Dezembro', 11, {}),
+  buildMonth('Dezembro', 11, { NATHAN: 60 }),
 ]
 
 // Valor padrão da cota mensal de cada participante (usado para calcular o total em atraso)

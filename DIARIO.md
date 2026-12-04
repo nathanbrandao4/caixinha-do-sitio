@@ -34,7 +34,7 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 | Nome      | Contribuição total (R$) |
 |-----------|------------------------|
 | MARCELO   | 1000,00                |
-| NATHAN    | 650,00                 |
+| NATHAN    | 710,00                 |
 | ELIANE    | 304,00                 |
 | BERNARDO  | 450,00                 |
 | JOSÉ      | 250,00                 |
@@ -151,18 +151,20 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 | Demais    | não contribuíram (ainda) |
 
 ### Dezembro
-Sem contribuições ainda.
+| Nome      | Valor   |
+|-----------|---------|
+| NATHAN    | R$ 60   |
 
 ---
 
-## NÚMEROS ATUAIS (26/11/2026)
+## NÚMEROS ATUAIS (04/12/2026)
 
-- **Total contribuições:** R$ 3.406,00
-- **Rendimento CDI:** R$ 234,01
-- **Saldo total:** R$ 3.640,01
+- **Total contribuições:** R$ 3.466,00
+- **Rendimento CDI:** R$ 245,10
+- **Saldo total:** R$ 3.711,10
 - **Meta:** R$ 5.000,00
-- **Progresso:** 72,8%
-- **Falta:** R$ 1.359,99
+- **Progresso:** 74,2%
+- **Falta:** R$ 1.288,90
 - **Prazo:** Dezembro/2026
 
 ---
@@ -300,6 +302,13 @@ RESEND_API_KEY=re_xxx (opcional)
 ---
 
 ## HISTÓRICO DE ALTERAÇÕES
+
+### 04/12/2026 - Nathan em Dezembro + CDI atualizado
+- **Dezembro:** Nathan +R$60 (primeira contribuição do mês)
+- **CDI atualizado:** R$ 234,01 → R$ 245,10 (calculado pra bater com o total informado pelo
+  banco, R$ 3.711,10, igual ao critério já usado nas reconciliações anteriores)
+- Total atualizado: Nathan 710
+- Saldo total: R$ 3.711,10 (74,2% da meta)
 
 ### 26/11/2026 - Maria quita Março e Julho + reconciliação com o C6
 - **Maria pagou R$100** pra quitar dívida antiga — aplicado nos dois meses mais antigos em

@@ -8,7 +8,7 @@ import { ContributorTotal } from '@/types'
 // VALORES - EDITE AQUI PARA ATUALIZAR
 // ========================================
 const CONTRIBUICOES: ContributorTotal[] = [
-  { name: 'NATHAN', total: 650 },
+  { name: 'NATHAN', total: 710 },
   { name: 'ELIANE', total: 304 },
   { name: 'BERNARDO', total: 450 },
   { name: 'MARCELO', total: 1000 },
@@ -18,7 +18,7 @@ const CONTRIBUICOES: ContributorTotal[] = [
 ]
 
 // Rendimento CDI acumulado
-const RENDIMENTO_CDI = 234.01
+const RENDIMENTO_CDI = 245.10
 // ========================================
 
 export default function HomePage() {
