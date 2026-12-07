@@ -37,9 +37,9 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 | NATHAN    | 710,00                 |
 | ELIANE    | 304,00                 |
 | BERNARDO  | 450,00                 |
-| JOSÉ      | 250,00                 |
+| JOSÉ      | 450,00                 |
 | YANDRA    | 450,00                 |
-| MARIA     | 302,00                 |
+| MARIA     | 402,00                 |
 
 ---
 
@@ -116,7 +116,8 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 | BERNARDO  | R$ 50   |
 | YANDRA    | R$ 50   |
 | MARIA     | R$ 50   |
-| ELIANE / JOSÉ | não contribuíram (pendência) |
+| JOSÉ      | R$ 50   |
+| ELIANE | não contribuiu (pendência) |
 
 ### Agosto
 | Nome      | Valor   |
@@ -125,7 +126,9 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 | BERNARDO  | R$ 100  |
 | NATHAN    | R$ 60   |
 | YANDRA    | R$ 50   |
-| ELIANE / JOSÉ / MARIA | não contribuíram (pendência) |
+| JOSÉ      | R$ 50   |
+| MARIA     | R$ 50   |
+| ELIANE | não contribuiu (pendência) |
 
 ### Setembro
 | Nome      | Valor   |
@@ -133,7 +136,9 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 | MARCELO   | R$ 100  |
 | NATHAN    | R$ 60   |
 | YANDRA    | R$ 50   |
-| ELIANE / BERNARDO / JOSÉ / MARIA | não contribuíram (pendência) |
+| JOSÉ      | R$ 50   |
+| MARIA     | R$ 50   |
+| ELIANE / BERNARDO | não contribuíram (pendência) |
 
 ### Outubro
 | Nome      | Valor   |
@@ -141,7 +146,8 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 | MARCELO   | R$ 100  |
 | NATHAN    | R$ 60   |
 | YANDRA    | R$ 50   |
-| ELIANE / BERNARDO / JOSÉ / MARIA | não contribuíram (pendência) |
+| JOSÉ      | R$ 50   |
+| ELIANE / BERNARDO / MARIA | não contribuíram (pendência) |
 
 ### Novembro
 | Nome      | Valor   |
@@ -157,14 +163,14 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 
 ---
 
-## NÚMEROS ATUAIS (04/12/2026)
+## NÚMEROS ATUAIS (07/12/2026)
 
-- **Total contribuições:** R$ 3.466,00
-- **Rendimento CDI:** R$ 245,10
-- **Saldo total:** R$ 3.711,10
+- **Total contribuições:** R$ 3.766,00
+- **Rendimento CDI:** R$ 246,98
+- **Saldo total:** R$ 4.012,98
 - **Meta:** R$ 5.000,00
-- **Progresso:** 74,2%
-- **Falta:** R$ 1.288,90
+- **Progresso:** 80,3%
+- **Falta:** R$ 987,02
 - **Prazo:** Dezembro/2026
 
 ---
@@ -302,6 +308,18 @@ RESEND_API_KEY=re_xxx (opcional)
 ---
 
 ## HISTÓRICO DE ALTERAÇÕES
+
+### 07/12/2026 - José e Maria quitam pendências antigas + CDI atualizado
+- **José pagou R$200** pra quitar atraso — ele devia 5 meses (Julho a Novembro, R$250 no
+  total). Aplicado nos 4 meses mais antigos: **Julho, Agosto, Setembro e Outubro** (R$50
+  cada). Ainda fica devendo **Novembro**
+- **Maria pagou R$100** pra quitar atraso — ela devia 4 meses (Agosto a Novembro, R$200 no
+  total). Aplicado nos 2 meses mais antigos: **Agosto e Setembro** (R$50 cada). Ainda fica
+  devendo **Outubro e Novembro**
+- Totais atualizados: José 250 → 450, Maria 302 → 402
+- **CDI atualizado:** R$ 245,10 → R$ 246,98 (calculado pra bater exato com o total informado,
+  R$ 4.012,98)
+- Saldo total: R$ 4.012,98 (80,3% da meta)
 
 ### 04/12/2026 - Nathan em Dezembro + CDI atualizado
 - **Dezembro:** Nathan +R$60 (primeira contribuição do mês)
