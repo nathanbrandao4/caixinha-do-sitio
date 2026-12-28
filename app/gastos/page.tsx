@@ -280,7 +280,7 @@ export default function GastosPage() {
                   className="w-full bg-primary-900/50 border border-gold-600/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-gold-500"
                 >
                   {CATEGORIAS_GASTO.map((cat) => (
-                    <option key={cat} value={cat}>
+                    <option key={cat} value={cat} className="bg-primary-900 text-white">
                       {emojiDe(cat)} {cat}
                     </option>
                   ))}

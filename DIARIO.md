@@ -38,7 +38,7 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 | ELIANE    | 554,00                 |
 | BERNARDO  | 600,00                 |
 | JOSÉ      | 500,00                 |
-| YANDRA    | 450,00                 |
+| YANDRA    | 550,00                 |
 | MARIA     | 502,00                 |
 
 ---
@@ -161,23 +161,24 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 | BERNARDO  | R$ 50   |
 | JOSÉ      | R$ 50   |
 | MARIA     | R$ 50   |
-| YANDRA | não contribuiu (pendência) |
+| YANDRA    | R$ 50   |
 
 ### Dezembro
 | Nome      | Valor   |
 |-----------|---------|
 | NATHAN    | R$ 60   |
+| YANDRA    | R$ 50   |
 
 ---
 
 ## NÚMEROS ATUAIS (28/12/2026)
 
-- **Total contribuições:** R$ 4.316,00
+- **Total contribuições:** R$ 4.416,00
 - **Rendimento CDI:** R$ 276,21
-- **Saldo total:** R$ 4.592,21
+- **Saldo total:** R$ 4.692,21
 - **Meta:** R$ 5.000,00
-- **Progresso:** 91,8%
-- **Falta:** R$ 407,79
+- **Progresso:** 93,8%
+- **Falta:** R$ 307,79
 - **Prazo:** Dezembro/2026
 
 ---
@@ -340,6 +341,16 @@ RESEND_API_KEY=re_xxx (opcional)
 ---
 
 ## HISTÓRICO DE ALTERAÇÕES
+
+### 28/12/2026 (4) - Yandra em Novembro e Dezembro + correção visual dos selects
+- **Yandra pagou R$100** referente aos 2 últimos meses: Novembro (R$50, estava pendente) e
+  Dezembro (R$50, adiantado). Sai da lista de pendência
+- Total atualizado: Yandra 450 → 550
+- Saldo total: R$ 4.692,21 (93,8% da meta)
+- **Correção visual:** os `<select>` (categoria em `/gastos`, filtros em `/historico`) tinham
+  texto branco sobre fundo branco quando o dropdown abria, porque o navegador não herda o
+  fundo escuro customizado do `<select>` pras `<option>`. Corrigido adicionando
+  `bg-primary-900 text-white` direto em cada `<option>`
 
 ### 28/12/2026 (3) - Nova aba "Gastos da Caixinha"
 - **Nova página `/gastos`** com link no cabeçalho (nav "🏠 Início" / "💸 Gastos"):

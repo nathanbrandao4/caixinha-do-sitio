@@ -101,9 +101,9 @@ export default function HistoricoPage() {
               onChange={(e) => setTypeFilter(e.target.value as TransactionType | 'todos')}
               className="w-full bg-primary-800 border border-primary-600 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
             >
-              <option value="todos">Todos</option>
-              <option value="entrada">Entradas</option>
-              <option value="saida">Saídas</option>
+              <option value="todos" className="bg-primary-900 text-white">Todos</option>
+              <option value="entrada" className="bg-primary-900 text-white">Entradas</option>
+              <option value="saida" className="bg-primary-900 text-white">Saídas</option>
             </select>
           </div>
 
@@ -118,9 +118,9 @@ export default function HistoricoPage() {
               onChange={(e) => setPersonFilter(e.target.value)}
               className="w-full bg-primary-800 border border-primary-600 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
             >
-              <option value="todos">Todos</option>
+              <option value="todos" className="bg-primary-900 text-white">Todos</option>
               {PARTICIPANTS.map((p) => (
-                <option key={p} value={p}>
+                <option key={p} value={p} className="bg-primary-900 text-white">
                   {p}
                 </option>
               ))}

@@ -11,7 +11,7 @@ export const CONTRIBUICOES: ContributorTotal[] = [
   { name: 'BERNARDO', total: 600 },
   { name: 'MARCELO', total: 1000 },
   { name: 'JOSÉ', total: 500 },
-  { name: 'YANDRA', total: 450 },
+  { name: 'YANDRA', total: 550 },
   { name: 'MARIA', total: 502 },
 ]
 
