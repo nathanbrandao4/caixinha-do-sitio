@@ -88,15 +88,15 @@ export const MONTHS_DATA: MonthData[] = [
 
   buildMonth('Junho', 5, { MARCELO: 100, NATHAN: 60, BERNARDO: 50, YANDRA: 50, ELIANE: 50, MARIA: 50, JOSÉ: 50 }),
 
-  buildMonth('Julho', 6, { NATHAN: 60, MARCELO: 100, BERNARDO: 50, YANDRA: 50, MARIA: 50, JOSÉ: 50 }),
+  buildMonth('Julho', 6, { NATHAN: 60, MARCELO: 100, BERNARDO: 50, YANDRA: 50, MARIA: 50, JOSÉ: 50, ELIANE: 50 }),
 
-  buildMonth('Agosto', 7, { NATHAN: 60, BERNARDO: 100, MARCELO: 100, YANDRA: 50, JOSÉ: 50, MARIA: 50 }),
+  buildMonth('Agosto', 7, { NATHAN: 60, BERNARDO: 100, MARCELO: 100, YANDRA: 50, JOSÉ: 50, MARIA: 50, ELIANE: 50 }),
 
-  buildMonth('Setembro', 8, { NATHAN: 60, YANDRA: 50, MARCELO: 100, JOSÉ: 50, MARIA: 50 }),
+  buildMonth('Setembro', 8, { NATHAN: 60, YANDRA: 50, MARCELO: 100, JOSÉ: 50, MARIA: 50, ELIANE: 50, BERNARDO: 50 }),
 
-  buildMonth('Outubro', 9, { NATHAN: 60, MARCELO: 100, YANDRA: 50, JOSÉ: 50 }),
+  buildMonth('Outubro', 9, { NATHAN: 60, MARCELO: 100, YANDRA: 50, JOSÉ: 50, ELIANE: 50, BERNARDO: 50 }),
 
-  buildMonth('Novembro', 10, { MARCELO: 100, NATHAN: 60 }),
+  buildMonth('Novembro', 10, { MARCELO: 100, NATHAN: 60, ELIANE: 50, BERNARDO: 50, JOSÉ: 50 }),
 
   buildMonth('Dezembro', 11, { NATHAN: 60 }),
 ]
