@@ -94,9 +94,9 @@ export const MONTHS_DATA: MonthData[] = [
 
   buildMonth('Setembro', 8, { NATHAN: 60, YANDRA: 50, MARCELO: 100, JOSÉ: 50, MARIA: 50, ELIANE: 50, BERNARDO: 50 }),
 
-  buildMonth('Outubro', 9, { NATHAN: 60, MARCELO: 100, YANDRA: 50, JOSÉ: 50, ELIANE: 50, BERNARDO: 50 }),
+  buildMonth('Outubro', 9, { NATHAN: 60, MARCELO: 100, YANDRA: 50, JOSÉ: 50, ELIANE: 50, BERNARDO: 50, MARIA: 50 }),
 
-  buildMonth('Novembro', 10, { MARCELO: 100, NATHAN: 60, ELIANE: 50, BERNARDO: 50, JOSÉ: 50 }),
+  buildMonth('Novembro', 10, { MARCELO: 100, NATHAN: 60, ELIANE: 50, BERNARDO: 50, JOSÉ: 50, MARIA: 50 }),
 
   buildMonth('Dezembro', 11, { NATHAN: 60 }),
 ]

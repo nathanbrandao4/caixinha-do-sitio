@@ -39,7 +39,7 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 | BERNARDO  | 600,00                 |
 | JOSÉ      | 500,00                 |
 | YANDRA    | 450,00                 |
-| MARIA     | 402,00                 |
+| MARIA     | 502,00                 |
 
 ---
 
@@ -150,7 +150,7 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 | JOSÉ      | R$ 50   |
 | ELIANE    | R$ 50   |
 | BERNARDO  | R$ 50   |
-| MARIA | não contribuiu (pendência) |
+| MARIA     | R$ 50   |
 
 ### Novembro
 | Nome      | Valor   |
@@ -160,7 +160,8 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 | ELIANE    | R$ 50   |
 | BERNARDO  | R$ 50   |
 | JOSÉ      | R$ 50   |
-| YANDRA / MARIA | não contribuíram (pendência) |
+| MARIA     | R$ 50   |
+| YANDRA | não contribuiu (pendência) |
 
 ### Dezembro
 | Nome      | Valor   |
@@ -171,8 +172,8 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 
 ## NÚMEROS ATUAIS (28/12/2026)
 
-- **Total contribuições:** R$ 4.216,00
-- **Rendimento CDI:** R$ 376,21
+- **Total contribuições:** R$ 4.316,00
+- **Rendimento CDI:** R$ 276,21
 - **Saldo total:** R$ 4.592,21
 - **Meta:** R$ 5.000,00
 - **Progresso:** 91,8%
@@ -314,6 +315,16 @@ RESEND_API_KEY=re_xxx (opcional)
 ---
 
 ## HISTÓRICO DE ALTERAÇÕES
+
+### 28/12/2026 (2) - Correção: R$100 da Maria estava classificado errado como CDI
+- A Maria já tinha contribuído com **R$100** antes (pagamento real já estava no saldo do
+  banco), mas não tinha sido lançado pra ela — esse valor estava embutido sem querer dentro
+  do CDI. Corrigido: tirado do CDI e lançado como contribuição dela, quitando exatamente os
+  2 meses que ainda devia: **Outubro e Novembro**
+- Total atualizado: Maria 402 → 502
+- **CDI corrigido:** R$ 376,21 → R$ 276,21 (saldo total não muda, só a classificação)
+- Pendência restante agora é só: **Yandra (Novembro)**
+- Saldo total: R$ 4.592,21 (91,8% da meta) — inalterado
 
 ### 28/12/2026 - Eliane, Bernardo e José quitam tudo até Novembro + CDI atualizado
 - **Entrou R$450** referente a Eliane, Bernardo e José, deixando os três **em dia até o

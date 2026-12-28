@@ -14,11 +14,11 @@ const CONTRIBUICOES: ContributorTotal[] = [
   { name: 'MARCELO', total: 1000 },
   { name: 'JOSÉ', total: 500 },
   { name: 'YANDRA', total: 450 },
-  { name: 'MARIA', total: 402 },
+  { name: 'MARIA', total: 502 },
 ]
 
 // Rendimento CDI acumulado
-const RENDIMENTO_CDI = 376.21
+const RENDIMENTO_CDI = 276.21
 // ========================================
 
 export default function HomePage() {
