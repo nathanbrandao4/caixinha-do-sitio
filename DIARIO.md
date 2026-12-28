@@ -193,9 +193,11 @@ caixinha-do-sitio/
 │   ├── nova-entrada/page.tsx       # Formulário de depósito (usa Supabase)
 │   ├── nova-saida/page.tsx         # Formulário de gasto (usa Supabase)
 │   ├── historico/page.tsx          # Histórico com filtros (usa Supabase)
+│   ├── gastos/page.tsx             # Aba "Gastos da Caixinha" - saldo que sobra, divisão por
+│   │                                 categoria e área do gerente com senha (usa Supabase)
 │   └── api/enviar-sugestao/route.ts # API de sugestões (Supabase + Resend)
 ├── components/
-│   ├── Header.tsx                  # Cabeçalho "Caixinha do Sítio" + chave PIX (copiar)
+│   ├── Header.tsx                  # Cabeçalho "Caixinha do Sítio" + chave PIX + nav (Início/Gastos)
 │   ├── BalanceCard.tsx             # Card grande com saldo, barra de progresso, meta
 │   ├── ContributorsList.tsx        # Ranking de contribuintes com posições
 │   ├── MonthlyBreakdown.tsx        # Accordion por mês + alerta de pendências + botão pagar PIX
@@ -204,11 +206,13 @@ caixinha-do-sitio/
 │   ├── SuggestionBox.tsx           # Formulário de sugestões para férias
 │   └── TransactionList.tsx         # Lista de transações (entradas/saídas)
 ├── lib/
+│   ├── saldo.ts                    # CONTRIBUICOES + RENDIMENTO_CDI (hardcoded) — fonte única
+│   │                                 usada pelo dashboard e pela aba de Gastos
 │   ├── pendencias.ts               # DADOS DOS MESES (MONTHS_DATA) + cálculo de pendências —
 │   │                                 fonte única usada pelo MonthlyBreakdown e pelo modal
 │   └── supabase.ts                 # Cliente Supabase
 ├── types/
-│   └── index.ts                    # Tipos TS + constantes (PARTICIPANTS, META=5000)
+│   └── index.ts                    # Tipos TS + constantes (PARTICIPANTS, META=5000, CATEGORIAS_GASTO)
 ├── supabase-setup.sql              # Script SQL para criar tabelas
 ├── preview.html                    # Preview estático para visualizar sem Node 18+
 ├── DIARIO.md                       # ESTE ARQUIVO
@@ -223,9 +227,30 @@ caixinha-do-sitio/
 
 ### Dashboard (page.tsx)
 - Os valores de contribuição de cada pessoa estão **hardcoded** no array `CONTRIBUICOES`
-- O rendimento CDI também está hardcoded na constante `RENDIMENTO_CDI`
-- Para atualizar valores, edita-se diretamente esses dados
+  (agora em `lib/saldo.ts`, não mais dentro de `page.tsx`)
+- O rendimento CDI também está hardcoded na constante `RENDIMENTO_CDI` (idem, em `lib/saldo.ts`)
+- Para atualizar valores, edita-se diretamente `lib/saldo.ts`
 - NÃO busca dados do Supabase na página principal
+
+### Aba de Gastos (gastos/page.tsx) - criada em 28/12/2026
+- Mostra **"Saldo que sobra"**: `getSaldoArrecadado()` (de `lib/saldo.ts`) menos o total de
+  gastos lançados — fica claro quanto ainda tem disponível pra viagem
+- **Divisão de gastos por categoria**: barra de progresso por categoria (Hospedagem,
+  Transporte, Alimentação, Passeio/Lazer, Bebidas, Outros), calculada em cima dos gastos reais
+- **Lista de todos os gastos**: categoria, descrição, valor e data, mais recente primeiro
+- **Área do Gerente**: só o Nathan lança gastos pelo site. Protegida por senha simples
+  (`111022203330`, guardada em `components`/`app/gastos/page.tsx` na constante
+  `MANAGER_PASSWORD`) — é uma trava simples do lado do app pra família não lançar por engano,
+  **não é segurança de verdade** (qualquer um que abrir o código-fonte do site vê a senha).
+  Serve só pra evitar toque acidental, não pra proteger contra alguém mal-intencionado
+- Diferente do resto do dashboard, **os gastos NÃO são hardcoded** — ficam na tabela
+  `transactions` do Supabase (`type = 'saida'`, com a nova coluna `categoria`), porque o
+  formulário de lançar gasto precisa gravar de verdade quando alguém usa a senha pelo site.
+  Pra isso funcionar, rodar a migração no final do `supabase-setup.sql` (coluna `categoria` +
+  policy de INSERT pra saídas) uma vez no SQL Editor do Supabase
+- Como os gastos vivem no Supabase (não no código), **pra lançar "por aqui" (pedindo pro
+  assistente)**, o jeito é pedir o SQL de INSERT pronto pra colar no SQL Editor do Supabase —
+  o assistente não tem acesso direto ao banco deste projeto nesta sessão
 
 ### Contribuições por Mês (MonthlyBreakdown.tsx)
 - Accordion expansível com todos os 12 meses do ano
@@ -315,6 +340,24 @@ RESEND_API_KEY=re_xxx (opcional)
 ---
 
 ## HISTÓRICO DE ALTERAÇÕES
+
+### 28/12/2026 (3) - Nova aba "Gastos da Caixinha"
+- **Nova página `/gastos`** com link no cabeçalho (nav "🏠 Início" / "💸 Gastos"):
+  - **Saldo que sobra**: valor arrecadado (`lib/saldo.ts`) menos total já gasto
+  - **Divisão de gastos por categoria**: Hospedagem, Transporte, Alimentação, Passeio/Lazer,
+    Bebidas, Outros — barra de progresso por categoria
+  - **Lista de todos os gastos** (categoria, descrição, valor, data)
+  - **Área do Gerente**: formulário de lançar gasto protegido por senha (`111022203330`),
+    só o Nathan consegue lançar pelo site. É uma trava simples, não segurança de verdade
+- **Refatoração:** `CONTRIBUICOES` e `RENDIMENTO_CDI` saíram de `app/page.tsx` e foram pra
+  `lib/saldo.ts`, que agora é a fonte única do saldo arrecadado — usada tanto pelo dashboard
+  quanto pela aba de Gastos, evitando o mesmo tipo de dessincronia que já corrigimos antes
+  com `lib/pendencias.ts`
+- **Diferente do resto do site:** os gastos NÃO são hardcoded, ficam na tabela `transactions`
+  do Supabase (precisa rodar a migração no fim do `supabase-setup.sql` uma vez: coluna
+  `categoria` + policy de INSERT pra saídas) — é o jeito do formulário da Área do Gerente
+  conseguir gravar de verdade quando usado pelo site
+- Nenhum valor de contribuição/CDI mudou nessa atualização, só funcionalidade nova
 
 ### 28/12/2026 (2) - Correção: R$100 da Maria estava classificado errado como CDI
 - A Maria já tinha contribuído com **R$100** antes (pagamento real já estava no saldo do
@@ -510,9 +553,15 @@ RESEND_API_KEY=re_xxx (opcional)
 
 ## NOTAS IMPORTANTES
 
-1. O dashboard usa dados HARDCODED - para atualizar valores, editar `app/page.tsx` (totais e CDI) e `lib/pendencias.ts` (dados por mês, em `MONTHS_DATA`)
+1. O dashboard usa dados HARDCODED - para atualizar valores, editar `lib/saldo.ts` (totais e CDI) e `lib/pendencias.ts` (dados por mês, em `MONTHS_DATA`)
 2. Os formulários de entrada/saída gravam no Supabase, mas o dashboard não lê de lá
-3. O email de notificação de sugestões vai para: nathanramos2771@gmail.com
-4. A foto de fundo vem do Unsplash (URL externa no globals.css)
-5. O Node.js local é v14 - precisa de Node 18+ para rodar `npm run dev`
-6. O repositório GitHub é: nathanbrandao4/caixinha-do-sitio
+3. A aba `/gastos` É DIFERENTE: ela lê e grava direto no Supabase (tabela `transactions`,
+   `type='saida'`) — não é hardcoded como o resto. Rodar a migração no fim do
+   `supabase-setup.sql` uma vez (coluna `categoria` + policy de INSERT) se o projeto Supabase
+   já existia antes de 28/12/2026
+4. Senha da Área do Gerente (lançar gasto pelo site): `111022203330`, fixa em
+   `app/gastos/page.tsx` (`MANAGER_PASSWORD`) — é só uma trava simples, não é segurança real
+5. O email de notificação de sugestões vai para: nathanramos2771@gmail.com
+6. A foto de fundo vem do Unsplash (URL externa no globals.css)
+7. O Node.js local é v14 - precisa de Node 18+ para rodar `npm run dev`
+8. O repositório GitHub é: nathanbrandao4/caixinha-do-sitio

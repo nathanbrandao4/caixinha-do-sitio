@@ -5,9 +5,19 @@ export interface Transaction {
   type: TransactionType
   person: string | null
   description: string | null
+  categoria: string | null
   amount: number
   created_at: string
 }
+
+export const CATEGORIAS_GASTO = [
+  'Hospedagem',
+  'Transporte',
+  'Alimentação',
+  'Passeio/Lazer',
+  'Bebidas',
+  'Outros',
+] as const
 
 export interface Suggestion {
   id: string

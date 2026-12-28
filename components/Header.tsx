@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import PixKey from './PixKey'
 
 export default function Header() {
@@ -13,9 +14,20 @@ export default function Header() {
             <span className="text-green-400 drop-shadow-lg">Sítio</span>
           </h1>
           <p className="text-white/50 text-lg mb-4">Férias em Família 2026</p>
-          <div className="flex justify-center">
+          <div className="flex justify-center mb-4">
             <PixKey compact />
           </div>
+          <nav className="flex justify-center gap-4 text-sm">
+            <Link href="/" className="text-white/60 hover:text-yellow-400 transition-colors">
+              🏠 Início
+            </Link>
+            <Link
+              href="/gastos"
+              className="text-white/60 hover:text-yellow-400 transition-colors"
+            >
+              💸 Gastos
+            </Link>
+          </nav>
         </div>
       </div>
     </header>

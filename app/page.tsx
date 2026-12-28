@@ -2,28 +2,10 @@ import BalanceCard from '@/components/BalanceCard'
 import ContributorsList from '@/components/ContributorsList'
 import MonthlyBreakdown from '@/components/MonthlyBreakdown'
 import PendingWarningModal from '@/components/PendingWarningModal'
-import { ContributorTotal } from '@/types'
-
-// ========================================
-// VALORES - EDITE AQUI PARA ATUALIZAR
-// ========================================
-const CONTRIBUICOES: ContributorTotal[] = [
-  { name: 'NATHAN', total: 710 },
-  { name: 'ELIANE', total: 554 },
-  { name: 'BERNARDO', total: 600 },
-  { name: 'MARCELO', total: 1000 },
-  { name: 'JOSÉ', total: 500 },
-  { name: 'YANDRA', total: 450 },
-  { name: 'MARIA', total: 502 },
-]
-
-// Rendimento CDI acumulado
-const RENDIMENTO_CDI = 276.21
-// ========================================
+import { CONTRIBUICOES, RENDIMENTO_CDI, getSaldoArrecadado } from '@/lib/saldo'
 
 export default function HomePage() {
-  const contribuicoes = CONTRIBUICOES.reduce((acc, c) => acc + c.total, 0)
-  const balance = contribuicoes + RENDIMENTO_CDI
+  const balance = getSaldoArrecadado()
 
   return (
     <div className="flex flex-col items-center px-4 py-8">

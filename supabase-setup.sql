@@ -34,3 +34,21 @@ INSERT INTO transactions (type, person, amount, created_at)
 VALUES
     ('entrada', 'NATHAN', 50.00, NOW()),
     ('entrada', 'ELIANE', 50.00, NOW());
+
+-- =============================================
+-- ABA DE GASTOS (28/12/2026)
+-- Execute só isto se a tabela "transactions" já existir
+-- (projeto criado antes desta data)
+-- =============================================
+
+-- Categoria do gasto (pra divisão de gastos na aba "Gastos")
+ALTER TABLE transactions ADD COLUMN IF NOT EXISTS categoria TEXT;
+
+-- Permite que o site registre novos gastos (saídas) direto pela aba de Gastos,
+-- protegido por senha do lado do app (não é segurança de banco, é só pra
+-- evitar lançamento por engano)
+DO $$ BEGIN
+    CREATE POLICY "Permitir inserir saidas"
+        ON transactions FOR INSERT
+        WITH CHECK (type = 'saida');
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
