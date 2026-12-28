@@ -41,6 +41,7 @@ export default function GastosPage() {
   const [loadError, setLoadError] = useState('')
 
   // Área do gerente
+  const [gerenteAberto, setGerenteAberto] = useState(false)
   const [unlocked, setUnlocked] = useState(false)
   const [senha, setSenha] = useState('')
   const [senhaErro, setSenhaErro] = useState('')
@@ -236,17 +237,41 @@ export default function GastosPage() {
         </div>
       </div>
 
-      {/* Área do gerente */}
-      <div className="bg-gradient-to-br from-primary-900/60 to-primary-950/60 rounded-2xl border border-gold-700/40 overflow-hidden">
-        <div className="bg-gradient-to-r from-gold-700/80 to-gold-600/80 px-5 py-4">
-          <h2 className="font-bold text-white text-lg flex items-center gap-3">
-            <span className="text-2xl">🔒</span>
-            Área do Gerente
-          </h2>
-        </div>
+      {/* Botão discreto pra abrir a Área do Gerente */}
+      <button
+        onClick={() => setGerenteAberto(true)}
+        aria-label="Área do gerente"
+        className="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-black/50 hover:bg-gold-600/80 border border-white/10 hover:border-gold-500 text-white/40 hover:text-white text-xl flex items-center justify-center transition-colors shadow-lg"
+      >
+        +
+      </button>
 
-        <div className="p-6">
-          {!unlocked ? (
+      {/* Área do gerente (modal, só aparece ao clicar no +) */}
+      {gerenteAberto && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setGerenteAberto(false)}
+        >
+          <div
+            className="bg-gradient-to-br from-primary-900/95 to-primary-950/95 rounded-2xl border border-gold-700/40 overflow-hidden max-w-lg w-full max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-gradient-to-r from-gold-700/80 to-gold-600/80 px-5 py-4 flex items-center justify-between">
+              <h2 className="font-bold text-white text-lg flex items-center gap-3">
+                <span className="text-2xl">🔒</span>
+                Área do Gerente
+              </h2>
+              <button
+                onClick={() => setGerenteAberto(false)}
+                aria-label="Fechar"
+                className="text-white/70 hover:text-white text-xl leading-none"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="p-6">
+              {!unlocked ? (
             <form onSubmit={handleDesbloquear} className="max-w-xs mx-auto space-y-3">
               <p className="text-white/60 text-sm text-center">
                 Digite a senha pra lançar um novo gasto
@@ -352,9 +377,11 @@ export default function GastosPage() {
                 {salvando ? 'Salvando...' : 'Lançar Gasto'}
               </button>
             </form>
-          )}
+              )}
+            </div>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Lista de gastos */}
       <div className="bg-gradient-to-br from-primary-900/80 to-primary-950/80 rounded-2xl border border-primary-700 overflow-hidden">
