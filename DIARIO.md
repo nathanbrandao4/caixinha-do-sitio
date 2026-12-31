@@ -343,6 +343,10 @@ RESEND_API_KEY=re_xxx (opcional)
 
 ## HISTÓRICO DE ALTERAÇÕES
 
+### 31/12/2026 (3) - Gasto de Bebidas lançado
+- **Bebidas:** R$ 754,24 (data 31/12/2026, lançado em `lib/gastos.ts`)
+- **Total de gastos:** R$ 3.267,99. Saldo que sobra: R$ 4.745,92 − R$ 3.267,99 = R$ 1.477,93
+
 ### 31/12/2026 (2) - Gastos da caixinha em lista fixa (sem Supabase, sem categoria)
 - **Gastos lançados:** MG Supermercado R$ 1.012,12, MK Distribuidora R$ 151,00 e Econômico
   Atacado Mercado R$ 1.350,63. Total R$ 2.513,75, datados de 31/12/2026 (data padrão, sem data

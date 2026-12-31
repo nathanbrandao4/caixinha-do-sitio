@@ -29,4 +29,10 @@ export const GASTOS: GastoFixo[] = [
     amount: 1350.63,
     created_at: '2026-12-31T12:00:00-03:00',
   },
+  {
+    id: 'bebidas',
+    description: 'Bebidas',
+    amount: 754.24,
+    created_at: '2026-12-31T12:00:00-03:00',
+  },
 ]
