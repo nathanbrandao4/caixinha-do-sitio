@@ -61,7 +61,9 @@ export default function GastosPage() {
             </div>
             <div>
               <p className="text-white/40 text-xs">GASTO ATÉ AGORA</p>
-              <p className="text-red-400 font-semibold">- R$ {formatCurrency(totalGastos)}</p>
+              <p className="text-red-500 font-black text-2xl md:text-3xl">
+                - R$ {formatCurrency(totalGastos)} 😥
+              </p>
             </div>
           </div>
         </div>
