@@ -15,10 +15,13 @@ export default function HomePage() {
         <BalanceCard balance={balance} />
       </div>
 
-      {/* Rendimento CDI - discreto */}
+      {/* Rendimento CDI - discreto + nota sobre o resgate */}
       <div className="w-full max-w-3xl mb-8 text-center">
-        <p className="text-white/30 text-xs">
-          Inclui R$ {RENDIMENTO_CDI.toFixed(2).replace('.', ',')} de rendimento CDI
+        <p className="text-white/50 text-sm">
+          Saldo após o saque do investimento, já com IR e IOF descontados
+        </p>
+        <p className="text-white/30 text-xs mt-1">
+          Inclui R$ {RENDIMENTO_CDI.toFixed(2).replace('.', ',')} de rendimento CDI (líquido)
         </p>
       </div>
 

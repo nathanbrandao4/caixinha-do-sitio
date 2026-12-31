@@ -33,7 +33,7 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 
 | Nome      | Contribuição total (R$) |
 |-----------|------------------------|
-| MARCELO   | 1000,00                |
+| MARCELO   | 1100,00                |
 | NATHAN    | 710,00                 |
 | ELIANE    | 554,00                 |
 | BERNARDO  | 600,00                 |
@@ -166,19 +166,20 @@ A família junta dinheiro ao longo do ano para gastar nas férias de Dezembro/20
 ### Dezembro
 | Nome      | Valor   |
 |-----------|---------|
+| MARCELO   | R$ 100  |
 | NATHAN    | R$ 60   |
 | YANDRA    | R$ 50   |
 
 ---
 
-## NÚMEROS ATUAIS (28/12/2026)
+## NÚMEROS ATUAIS (31/12/2026)
 
-- **Total contribuições:** R$ 4.416,00
-- **Rendimento CDI:** R$ 276,21
-- **Saldo total:** R$ 4.692,21
+- **Total contribuições:** R$ 4.516,00
+- **Rendimento CDI (líquido, após IR e IOF do resgate):** R$ 229,92
+- **Saldo total (após saque):** R$ 4.745,92
 - **Meta:** R$ 5.000,00
-- **Progresso:** 93,8%
-- **Falta:** R$ 307,79
+- **Progresso:** 94,9%
+- **Falta:** R$ 254,08
 - **Prazo:** Dezembro/2026
 
 ---
@@ -341,6 +342,15 @@ RESEND_API_KEY=re_xxx (opcional)
 ---
 
 ## HISTÓRICO DE ALTERAÇÕES
+
+### 31/12/2026 - Marcelo em Dezembro + saldo após saque (IR e IOF) + aviso na home
+- **Dezembro:** Marcelo +R$100 (cota do mês)
+- Total atualizado: Marcelo 1000 → 1100
+- **Saque do investimento:** saldo final de R$ 4.745,92, já descontados IR e IOF cobrados no
+  resgate. CDI reconciliado pra bater com esse valor: R$ 276,21 → R$ 229,92 (individuais intactos)
+- **Página inicial:** nota abaixo do saldo explicando que o valor é após o saque, com IR e IOF
+  descontados, e que o rendimento CDI está líquido (`app/page.tsx`)
+- Saldo total: R$ 4.745,92 (94,9% da meta)
 
 ### 28/12/2026 (4) - Yandra em Novembro e Dezembro + correção visual dos selects
 - **Yandra pagou R$100** referente aos 2 últimos meses: Novembro (R$50, estava pendente) e
