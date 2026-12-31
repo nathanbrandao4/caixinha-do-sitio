@@ -343,6 +343,17 @@ RESEND_API_KEY=re_xxx (opcional)
 
 ## HISTÓRICO DE ALTERAÇÕES
 
+### 31/12/2026 (2) - Gastos da caixinha em lista fixa (sem Supabase, sem categoria)
+- **Gastos lançados:** MG Supermercado R$ 1.012,12, MK Distribuidora R$ 151,00 e Econômico
+  Atacado Mercado R$ 1.350,63. Total R$ 2.513,75, datados de 31/12/2026 (data padrão, sem data
+  informada pelo Nathan)
+- **Fonte:** agora ficam em `lib/gastos.ts` (`GASTOS`), como as contribuições. A aba `/gastos`
+  lê desse arquivo, não mais do Supabase
+- **Removido da aba Gastos:** a divisão por categoria e a Área do Gerente com formulário (que
+  gravava no Supabase). Para voltar a lançar pelo site, é preciso restaurar o formulário do
+  histórico do git
+- **Saldo que sobra:** R$ 4.745,92 − R$ 2.513,75 = R$ 2.232,17
+
 ### 31/12/2026 - Marcelo em Dezembro + saldo após saque (IR e IOF) + aviso na home
 - **Dezembro:** Marcelo +R$100 (cota do mês)
 - Total atualizado: Marcelo 1000 → 1100
@@ -576,10 +587,8 @@ RESEND_API_KEY=re_xxx (opcional)
 
 1. O dashboard usa dados HARDCODED - para atualizar valores, editar `lib/saldo.ts` (totais e CDI) e `lib/pendencias.ts` (dados por mês, em `MONTHS_DATA`)
 2. Os formulários de entrada/saída gravam no Supabase, mas o dashboard não lê de lá
-3. A aba `/gastos` É DIFERENTE: ela lê e grava direto no Supabase (tabela `transactions`,
-   `type='saida'`) — não é hardcoded como o resto. Rodar a migração no fim do
-   `supabase-setup.sql` uma vez (coluna `categoria` + policy de INSERT) se o projeto Supabase
-   já existia antes de 28/12/2026
+3. A aba `/gastos` agora lê de `lib/gastos.ts` (lista fixa, sem Supabase e sem categoria).
+   Para um gasto novo, adicione um item no array `GASTOS` e publique
 4. Senha da Área do Gerente (lançar gasto pelo site): `111022203330`, fixa em
    `app/gastos/page.tsx` (`MANAGER_PASSWORD`) — é só uma trava simples, não é segurança real
 5. O email de notificação de sugestões vai para: nathanramos2771@gmail.com
